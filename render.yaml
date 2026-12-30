@@ -3,12 +3,10 @@ services:
     name: prodbooth-studio
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm run build
+    buildCommand: NODE_ENV=development npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: PRODBOOTH_DATA_DIR
         value: /tmp/prodbooth-cloud-data
       - key: STRIPE_SECRET_KEY

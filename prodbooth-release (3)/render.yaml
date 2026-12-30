@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: prodbooth-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRODBOOTH_DATA_DIR
+        value: /tmp/prodbooth-cloud-data
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: PRODBOOTH_DEMUCS_URL
+        sync: false
+      - key: PRODBOOTH_DEMUCS_KEY
+        sync: false
